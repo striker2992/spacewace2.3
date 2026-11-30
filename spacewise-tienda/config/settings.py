@@ -140,7 +140,7 @@ USE_I18N = True
 FORMAT_MODULE_PATH = ["config.formats"]  # separador de miles chileno ($3.900.000)
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"  # python manage.py collectstatic
 STORAGES = {
@@ -154,7 +154,7 @@ STORAGES = {
 
 # Imágenes subidas (fotos de contenedores). Si el hosting no sirve /media/ por su cuenta
 # (PythonAnywhere sí puede), Django las sirve con DJANGO_SERVIR_MEDIA=1.
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 SERVIR_MEDIA = DEBUG or os.environ.get("DJANGO_SERVIR_MEDIA", "1") == "1"
 

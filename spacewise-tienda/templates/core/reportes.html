@@ -4,7 +4,7 @@
 {% block content %}
 {% with a=actual %}
 <div class="page-title">
-  <div><h1>Reporte de {{ a.nombre }}</h1><p>Volumen de ventas y cotizaciones procesadas{% if es_mes_actual %} (mes en curso){% endif %}.</p></div>
+  <div><h1>Reporte de {{ a.nombre }}</h1></div>
   <a class="btn" href="?mes={{ a.clave }}&amp;formato=csv">{% icon "file-text" %} Descargar CSV</a>
 </div>
 

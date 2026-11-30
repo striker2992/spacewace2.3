@@ -805,6 +805,151 @@ tr.row-sel td { background: #eaf1ff; }
   color: #94a3b8;
 }
 
+/* ============================================================
+   CENTRO DE GESTIÓN Y MÓDULOS OPERATIVOS (PANEL)
+   ============================================================ */
+.modules-hub {
+  margin-top: 24px;
+  padding: 24px;
+}
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(77, 77, 128, 0.12);
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hub-header h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand-dark);
+  margin: 0 0 4px;
+}
+.hub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(25, 26, 255, 0.08);
+  color: var(--brand-primary);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(25, 26, 255, 0.2);
+}
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.module-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(77, 77, 128, 0.18);
+  background: #ffffff;
+  color: var(--brand-dark);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.module-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 8px 24px rgba(25, 26, 255, 0.09);
+}
+.module-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.module-card:hover .module-icon {
+  transform: scale(1.08);
+}
+.module-icon.tone-primary {
+  background: rgba(25, 26, 255, 0.1);
+  color: var(--brand-primary);
+}
+.module-icon.tone-accent {
+  background: rgba(77, 77, 128, 0.1);
+  color: var(--brand-accent);
+}
+.module-icon.tone-amber {
+  background: rgba(255, 186, 25, 0.16);
+  color: #b45309;
+}
+.module-icon.tone-muted {
+  background: rgba(128, 124, 77, 0.15);
+  color: var(--brand-olive);
+}
+.module-content {
+  flex: 1;
+  min-width: 0;
+}
+.module-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+.module-title-row h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--brand-dark);
+}
+.module-arrow {
+  color: #94a3b8;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.module-card:hover .module-arrow {
+  color: var(--brand-primary);
+  transform: translateX(4px);
+}
+.module-content p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+.mod-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mod-pill-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.mod-pill-info {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+.mod-pill-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
 /* RESPONSIVE */
 @media (max-width: 960px) {
   .advantages-grid, .solutions-grid {

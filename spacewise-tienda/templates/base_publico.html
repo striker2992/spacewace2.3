@@ -17,20 +17,6 @@
 <!-- BARRA SUPERIOR SOCIAL Y CONTACTO -->
 <div class="top-announcement-bar">
   <div class="top-announcement-content">
-    <div class="top-socials">
-      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg>
-      </a>
-      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-      </a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-      </a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
-    </div>
     <div class="top-tagline">
       <span>🇨🇱 <strong>Venta y Arriendo en todo Chile</strong> · San Antonio · Valparaíso · Santiago · Coronel</span>
     </div>
@@ -48,15 +34,15 @@
     </a>
     <nav class="pub-nav" aria-label="Principal">
       {% if es_personal %}
-      <a href="{% url 'dashboard' %}" class="{% if url == 'dashboard' %}active{% endif %}">Panel</a>
-      <a href="{% url 'contenedores:lista' %}" class="{% if ns == 'contenedores' and 'servicio' not in url %}active{% endif %}">Contenedores</a>
-      <a href="{% url 'contenedores:servicio_lista' %}" class="{% if ns == 'contenedores' and 'servicio' in url %}active{% endif %}">Servicios</a>
-      <a href="{% url 'vendedores:pedidos' %}" class="{% if ns == 'vendedores' %}active{% endif %}">Pedidos{% if pedidos_pendientes %} <span class="nav-badge" title="Pedidos pendientes">{{ pedidos_pendientes }}</span>{% endif %}</a>
-      <a href="{% url 'cotizaciones:lista' %}" class="{% if ns == 'cotizaciones' %}active{% endif %}">Cotizaciones{% if solicitudes_nuevas %} <span class="nav-badge" title="Solicitudes por valorizar">{{ solicitudes_nuevas }}</span>{% endif %}</a>
-      <a href="{% url 'garantias:lista' %}" class="{% if ns == 'garantias' %}active{% endif %}">Garantías{% if garantias_pendientes %} <span class="nav-badge" title="Garantías por revisar">{{ garantias_pendientes }}</span>{% endif %}</a>
-      <a href="{% url 'clientes:lista' %}" class="{% if ns == 'clientes' %}active{% endif %}">Clientes</a>
-      <a href="{% url 'reportes' %}" class="{% if url == 'reportes' %}active{% endif %}">Reportes</a>
-      <a href="{% url 'catalogo' %}" class="{% if url == 'catalogo' or url == 'detalle_contenedor' %}active{% endif %}">Catálogo</a>
+      <a href="{% url 'dashboard' %}" class="{% if url == 'dashboard' or 'panel' in request.path or ns in 'contenedores vendedores cotizaciones garantias clientes' %}active{% endif %}">
+        {% icon "pie" %} Panel
+        {% with pendientes_total=pedidos_pendientes|add:solicitudes_nuevas|add:garantias_pendientes %}
+        {% if pendientes_total %}<span class="nav-badge" title="{{ pendientes_total }} tareas pendientes">{{ pendientes_total }}</span>{% endif %}
+        {% endwith %}
+      </a>
+      <a href="{% url 'catalogo' %}" class="{% if url == 'catalogo' or url == 'detalle_contenedor' %}active{% endif %}">
+        {% icon "box" %} Ver Catálogo
+      </a>
       {% else %}
       <a href="{% url 'inicio' %}" class="{% if url == 'inicio' %}active{% endif %}">Inicio</a>
       <a href="{% url 'catalogo' %}" class="{% if url == 'catalogo' or url == 'detalle_contenedor' %}active{% endif %}">Catálogo</a>

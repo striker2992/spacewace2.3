@@ -49,6 +49,126 @@
   </div>
 </section>
 
+<!-- CENTRO DE GESTIÓN Y MÓDULOS OPERATIVOS -->
+<section class="card modules-hub">
+  <div class="hub-header">
+    <div>
+      <h2>Centro de Gestión</h2>
+      <p class="muted">Acceso directo a todos los módulos y operaciones administrativas.</p>
+    </div>
+    <span class="hub-badge">7 Módulos</span>
+  </div>
+
+  <div class="modules-grid">
+    <a class="module-card" href="{% url 'contenedores:lista' %}">
+      <div class="module-icon tone-primary">
+        {% icon "box" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Contenedores</h3>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+        <p>Inventario físico, disponibilidad, depósitos y precios.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'contenedores:servicio_lista' %}">
+      <div class="module-icon tone-accent">
+        {% icon "settings" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Servicios</h3>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+        <p>Acondicionamiento, pintura, aislamiento y modificaciones.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'vendedores:pedidos' %}">
+      <div class="module-icon tone-amber">
+        {% icon "cart" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Pedidos Web</h3>
+          {% if pedidos_pendientes %}
+          <span class="mod-pill mod-pill-warn">{{ pedidos_pendientes }} nuevo{{ pedidos_pendientes|pluralize }}</span>
+          {% else %}
+          <span class="module-arrow">&rarr;</span>
+          {% endif %}
+        </div>
+        <p>Órdenes de compra generadas en la tienda online y pagos.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'cotizaciones:lista' %}">
+      <div class="module-icon tone-primary">
+        {% icon "file-text" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Cotizaciones</h3>
+          {% if solicitudes_nuevas %}
+          <span class="mod-pill mod-pill-info">{{ solicitudes_nuevas }} nueva{{ solicitudes_nuevas|pluralize }}</span>
+          {% else %}
+          <span class="module-arrow">&rarr;</span>
+          {% endif %}
+        </div>
+        <p>Solicitudes por valorizar, ofertas formales y seguimiento.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'garantias:lista' %}">
+      <div class="module-icon tone-muted">
+        {% icon "help" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Garantías</h3>
+          {% if garantias_pendientes %}
+          <span class="mod-pill mod-pill-danger">{{ garantias_pendientes }} por revisar</span>
+          {% else %}
+          <span class="module-arrow">&rarr;</span>
+          {% endif %}
+        </div>
+        <p>Postventa, reclamos de clientes y resoluciones técnicas.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'clientes:lista' %}">
+      <div class="module-icon tone-accent">
+        {% icon "users" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Clientes</h3>
+          {% if cuentas_bloqueadas %}
+          <span class="mod-pill mod-pill-danger">{{ cuentas_bloqueadas }} bloqueada{{ cuentas_bloqueadas|pluralize }}</span>
+          {% else %}
+          <span class="module-arrow">&rarr;</span>
+          {% endif %}
+        </div>
+        <p>Directorio de clientes y empresas, historial y contactos.</p>
+      </div>
+    </a>
+
+    <a class="module-card" href="{% url 'reportes' %}">
+      <div class="module-icon tone-primary">
+        {% icon "trend" %}
+      </div>
+      <div class="module-content">
+        <div class="module-title-row">
+          <h3>Reportes</h3>
+          <span class="module-arrow">&rarr;</span>
+        </div>
+        <p>Métricas comerciales, volumen de ventas y rendimiento.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
 <div class="grid-2">
   <section class="card">
     <h2>Resumen de cotizaciones</h2>

@@ -123,10 +123,18 @@ class Command(BaseCommand):
             self.stdout.write(f"Precios de referencia actualizados en {n} contenedor(es) y servicio(s).")
 
         # Asignar imágenes a los contenedores existentes que no tengan una asignada
-        n_img = sum(
-            Contenedor.objects.filter(nombre=nombre, condicion=c, imagen="").update(imagen=img)
-            for nombre, _, c, _, _, _, img in CATALOGO
-        )
+        from django.db.models import Q
+        n_img = 0
+        for nombre, t, c, _, _, _, img in CATALOGO:
+            n_img += Contenedor.objects.filter(
+                Q(imagen="") | Q(imagen__isnull=True),
+                nombre=nombre, condicion=c
+            ).update(imagen=img)
+        for _, t, _, _, _, _, img in CATALOGO:
+            n_img += Contenedor.objects.filter(
+                Q(imagen="") | Q(imagen__isnull=True),
+                tipo=t
+            ).update(imagen=img)
         if n_img:
             self.stdout.write(f"Se asignaron imágenes a {n_img} contenedor(es) existente(s).")
 

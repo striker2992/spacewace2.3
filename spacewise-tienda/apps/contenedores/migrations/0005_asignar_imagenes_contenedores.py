@@ -20,10 +20,17 @@ MAPA_IMAGENES = {
 
 def asignar_imagenes(apps, schema_editor):
     Contenedor = apps.get_model("contenedores", "Contenedor")
+    from django.db.models import Q
     for (tipo, condicion), ruta in MAPA_IMAGENES.items():
-        Contenedor.objects.filter(tipo=tipo, condicion=condicion, imagen="").update(imagen=ruta)
+        Contenedor.objects.filter(
+            Q(imagen="") | Q(imagen__isnull=True),
+            tipo=tipo, condicion=condicion
+        ).update(imagen=ruta)
     for (tipo, _), ruta in MAPA_IMAGENES.items():
-        Contenedor.objects.filter(tipo=tipo, imagen="").update(imagen=ruta)
+        Contenedor.objects.filter(
+            Q(imagen="") | Q(imagen__isnull=True),
+            tipo=tipo
+        ).update(imagen=ruta)
 
 
 class Migration(migrations.Migration):

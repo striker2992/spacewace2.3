@@ -62,12 +62,7 @@ class Contenedor(models.Model):
 
     @property
     def foto_url(self):
-        """URL de la foto: devuelve la subida en media, o la predeterminada de static según tipo/condición."""
-        if self.imagen:
-            try:
-                return self.imagen.url
-            except Exception:
-                pass
+        """URL de la foto: devuelve la subida en media si existe, o la predeterminada de static según tipo/condición."""
         mapa = {
             ("20DC", "nuevo"): "img/contenedores/contenedor_20dc_nuevo.jpg",
             ("20DC", "usado"): "img/contenedores/contenedor_20dc_usado.jpg",
@@ -84,6 +79,12 @@ class Contenedor(models.Model):
             ("40OF", "nuevo"): "img/contenedores/contenedor_20of_oficina.jpg",
             ("40OF", "usado"): "img/contenedores/contenedor_20of_oficina.jpg",
         }
+        if self.imagen:
+            try:
+                if hasattr(self.imagen, "storage") and self.imagen.storage.exists(self.imagen.name):
+                    return self.imagen.url
+            except Exception:
+                pass
         relativa = mapa.get((self.tipo, self.condicion)) or mapa.get((self.tipo, "nuevo"))
         if relativa:
             from django.templatetags.static import static

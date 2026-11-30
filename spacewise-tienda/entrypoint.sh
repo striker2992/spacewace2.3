@@ -158,7 +158,41 @@ python manage.py collectstatic --noinput
 # Asegurar que las imágenes de contenedores existan en la carpeta de media
 echo "Sincronizando imágenes de contenedores en media..."
 mkdir -p /app/media/contenedores
-cp -n /app/static/img/contenedores/* /app/media/contenedores/ 2>/dev/null || true
+cp -f /app/static/img/contenedores/* /app/media/contenedores/ 2>/dev/null || true
+
+# Asignar imágenes en base de datos a contenedores que no tengan una definida
+python - << 'EOF'
+import os
+try:
+    import django
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+    django.setup()
+    from django.db.models import Q
+    from apps.contenedores.models import Contenedor
+    mapa = {
+        ("20DC", "nuevo"): "contenedores/contenedor_20dc_nuevo.jpg",
+        ("20DC", "usado"): "contenedores/contenedor_20dc_usado.jpg",
+        ("40DC", "nuevo"): "contenedores/contenedor_40dc_nuevo.jpg",
+        ("40DC", "usado"): "contenedores/contenedor_40dc_nuevo.jpg",
+        ("40HC", "nuevo"): "contenedores/contenedor_40hc_nuevo.jpg",
+        ("40HC", "usado"): "contenedores/contenedor_40hc_nuevo.jpg",
+        ("40RF", "nuevo"): "contenedores/contenedor_40rf_usado.jpg",
+        ("40RF", "usado"): "contenedores/contenedor_40rf_usado.jpg",
+        ("20OT", "nuevo"): "contenedores/contenedor_20ot_nuevo.jpg",
+        ("20OT", "usado"): "contenedores/contenedor_20ot_nuevo.jpg",
+        ("20OF", "nuevo"): "contenedores/contenedor_20of_oficina.jpg",
+        ("20OF", "usado"): "contenedores/contenedor_20of_oficina.jpg",
+        ("40OF", "nuevo"): "contenedores/contenedor_20of_oficina.jpg",
+        ("40OF", "usado"): "contenedores/contenedor_20of_oficina.jpg",
+    }
+    for (t, c), img in mapa.items():
+        Contenedor.objects.filter(Q(imagen="") | Q(imagen__isnull=True), tipo=t, condicion=c).update(imagen=img)
+    for (t, _), img in mapa.items():
+        Contenedor.objects.filter(Q(imagen="") | Q(imagen__isnull=True), tipo=t).update(imagen=img)
+    print("Imagenes de contenedores verificadas en base de datos.")
+except Exception as e:
+    print(f"Aviso al asignar imagenes en base de datos: {e}")
+EOF
 
 # Opcional: cargar datos iniciales si la variable SEED_DATABASE está en 1
 if [ "$SEED_DATABASE" = "1" ]; then

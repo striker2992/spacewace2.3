@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}SpaceWise{% endblock %}</title>
+  <title>{% block title %}SpaceWise · Venta y Arriendo de Contenedores{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
   <link rel="icon" href="{% static 'img/favicon-32.png' %}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
@@ -13,9 +13,39 @@
 </head>
 <body>
 {% with ns=request.resolver_match.namespace url=request.resolver_match.url_name %}
+
+<!-- BARRA SUPERIOR SOCIAL Y CONTACTO (Inspirada en co-ol.cl) -->
+<div class="top-announcement-bar">
+  <div class="top-announcement-content">
+    <div class="top-socials">
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      </a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+    <div class="top-tagline">
+      <span>🇨🇱 <strong>Venta y Arriendo en todo Chile</strong> · San Antonio · Valparaíso · Santiago · Coronel</span>
+    </div>
+    <div class="top-contact">
+      <a href="tel:+56987654321">📞 +56 9 8765 4321</a>
+      <a href="mailto:contacto@spacewise.cl">✉ contacto@spacewise.cl</a>
+    </div>
+  </div>
+</div>
+
 <header class="pub-header">
   <div class="pub-bar">
-    <a class="brand" href="{% if es_personal %}{% url 'dashboard' %}{% else %}{% url 'catalogo' %}{% endif %}"><img class="logo" src="{% static 'img/logo.svg' %}" alt="" width="32" height="32"> SpaceWise</a>
+    <a class="brand" href="{% if es_personal %}{% url 'dashboard' %}{% else %}{% url 'inicio' %}{% endif %}">
+      <img class="logo" src="{% static 'img/logo.svg' %}" alt="" width="32" height="32"> SpaceWise
+    </a>
     <nav class="pub-nav" aria-label="Principal">
       {% if es_personal %}
       <a href="{% url 'dashboard' %}" class="{% if url == 'dashboard' %}active{% endif %}">Panel</a>
@@ -28,6 +58,7 @@
       <a href="{% url 'reportes' %}" class="{% if url == 'reportes' %}active{% endif %}">Reportes</a>
       <a href="{% url 'catalogo' %}" class="{% if url == 'catalogo' or url == 'detalle_contenedor' %}active{% endif %}">Catálogo</a>
       {% else %}
+      <a href="{% url 'inicio' %}" class="{% if url == 'inicio' %}active{% endif %}">Inicio</a>
       <a href="{% url 'catalogo' %}" class="{% if url == 'catalogo' or url == 'detalle_contenedor' %}active{% endif %}">Catálogo</a>
       {% if user.is_authenticated %}
       <a href="{% url 'tienda:mis_cotizaciones' %}" class="{% if 'cotizacion' in url %}active{% endif %}">Mis cotizaciones</a>
@@ -56,7 +87,8 @@
     </div>
   </div>
 </header>
-<main class="pub-main">
+
+<main class="pub-main{% block main_class %}{% endblock %}">
   {% if messages %}
   <ul class="messages">
     {% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}
@@ -64,7 +96,57 @@
   {% endif %}
   {% block content %}{% endblock %}
 </main>
-<footer class="pub-footer">SpaceWise · Venta de contenedores</footer>
+
+<footer class="pub-footer">
+  <div class="footer-container">
+    <div class="footer-col brand-col">
+      <div class="footer-brand"><img class="logo" src="{% static 'img/logo.svg' %}" alt="" width="28" height="28"> SpaceWise</div>
+      <p>Especialistas en venta y arriendo de contenedores marítimos y soluciones modulares en Chile. Entregas directas en faenas, depósitos y terrenos.</p>
+      <div class="footer-badge">🇨🇱 Cobertura Arica a Punta Arenas</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="{% url 'inicio' %}">Inicio</a></li>
+        <li><a href="{% url 'catalogo' %}">Catálogo de Contenedores</a></li>
+        <li><a href="{% url 'tienda:solicitar_cotizacion' %}">Solicitar Cotización</a></li>
+        {% if not user.is_authenticated %}
+        <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
+        <li><a href="{% url 'registro' %}">Crear Cuenta</a></li>
+        {% endif %}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Soluciones</h4>
+      <ul>
+        <li><a href="{% url 'catalogo' %}?tipo=20DC">Contenedor 20' Dry</a></li>
+        <li><a href="{% url 'catalogo' %}?tipo=40DC">Contenedor 40' Dry</a></li>
+        <li><a href="{% url 'catalogo' %}?tipo=40HC">Contenedor 40' High Cube</a></li>
+        <li><a href="{% url 'catalogo' %}?tipo=40RF">Contenedor 40' Refrigerado</a></li>
+        <li><a href="{% url 'catalogo' %}?tipo=20OF">Módulos Oficina y Faena</a></li>
+      </ul>
+    </div>
+    <div class="footer-col contact-col">
+      <h4>Contacto y Ventas</h4>
+      <p><strong>Teléfono:</strong> <a href="tel:+56987654321">+56 9 8765 4321</a></p>
+      <p><strong>Email:</strong> <a href="mailto:contacto@spacewise.cl">contacto@spacewise.cl</a></p>
+      <p><strong>Depósitos:</strong> San Antonio, Valparaíso, Santiago y Coronel.</p>
+      <p><strong>Horario:</strong> Lunes a Viernes 08:30 a 18:30 hrs</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SpaceWise SpA. Todos los derechos reservados. Precios referenciales con IVA incluido.</p>
+  </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/56987654321?text=Hola%20SpaceWise,%20quisiera%20consultar%20por%20la%20venta%20y%20arriendo%20de%20contenedores." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+    <path d="M16 2.5C8.544 2.5 2.5 8.544 2.5 16c0 2.664.774 5.15 2.115 7.245L2.5 29.5l6.47-2.07A13.435 13.435 0 0 0 16 29.5c7.456 0 13.5-6.044 13.5-13.5S23.456 2.5 16 2.5zm0 24.625c-2.316 0-4.48-.686-6.3-1.87l-.45-.294-4.225 1.35 1.358-4.116-.317-.464A11.056 11.056 0 0 1 4.875 16C4.875 9.866 9.866 4.875 16 4.875S27.125 9.866 27.125 16 22.134 27.125 16 27.125zm6.547-8.156c-.36-.18-2.13-1.05-2.46-1.17-.33-.12-.57-.18-.81.18-.24.36-.93 1.17-1.14 1.41-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.96-1.8-2.14-2.01-2.5-.21-.36-.02-.55.16-.73.16-.16.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.95-1.11-2.67-.3-.7-.59-.61-.81-.62h-.69c-.24 0-.63.09-.96.45-.33.36-1.26 1.23-1.26 3 0 1.77 1.29 3.48 1.47 3.72.18.24 2.54 3.88 6.16 5.44.86.37 1.54.59 2.06.76.87.28 1.66.24 2.28.15.7-.1 2.13-.87 2.43-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/>
+  </svg>
+  <span class="whatsapp-tooltip">¿Dudas? Chatea con un asesor</span>
+</a>
+
 {% endwith %}
 <script src="{% static 'js/validacion.js' %}"></script>
 {% block extra_js %}{% endblock %}

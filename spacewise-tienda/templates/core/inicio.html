@@ -1,0 +1,196 @@
+{% extends "base_publico.html" %}
+{% load static ui %}
+{% block title %}Venta y Arriendo de Contenedores y Bodegas · SpaceWise Chile{% endblock %}
+{% block main_class %} pub-main-full{% endblock %}
+
+{% block content %}
+<!-- HERO PRESENTACIÓN (Inspirado en referencia CO-OL) -->
+<section class="hero-presentation">
+  <div class="hero-overlay"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="hero-play">▶</span> VENTA Y ARRIENDO
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-accent">BODEGAS</span> Y<br>
+        CONTENEDORES<br>
+        MARÍTIMOS.
+      </h1>
+      <p class="hero-description">
+        Vendemos y arrendamos contenedores marítimos de 20 y 40 pies acondicionados como bodegas, ideales para el resguardo seguro de materia prima, insumos, maquinaria y equipos. Son depósitos altamente resistentes, estancos y de gran capacidad de carga, con stock permanente y despacho a todo Chile.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-hero-primary" href="{% url 'catalogo' %}">
+          {% icon "box" %} Ver Catálogo de contenedores
+        </a>
+        <a class="btn btn-hero-secondary" href="{% url 'tienda:solicitar_cotizacion' %}">
+          {% icon "file-text" %} Solicitar Cotización
+        </a>
+        <a class="btn btn-hero-whatsapp" href="https://wa.me/56987654321?text=Hola%20SpaceWise,%20quisiera%20cotizar%20un%20contenedor" target="_blank" rel="noopener">
+          Chatear por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: VENTAJAS CLAVE (PROPUESTA DE VALOR) -->
+<section class="section-advantages">
+  <div class="container-site">
+    <div class="section-header text-center">
+      <span class="badge info">Por qué elegir SpaceWise</span>
+      <h2>Soluciones modulares seguras, rápidas y garantizadas</h2>
+      <p class="section-subtitle">Acompañamos a constructoras, faenas mineras, empresas agrícolas y particulares con el estándar más alto del mercado.</p>
+    </div>
+
+    <div class="advantages-grid">
+      <div class="adv-card">
+        <div class="adv-icon">🚚</div>
+        <h3>Despacho a todo Chile</h3>
+        <p>Coordinamos transporte con camión grúa pluma para entrega y descarga precisa en tu faena, terreno o bodega en cualquier región del país.</p>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-icon">⚡</div>
+        <h3>Stock Permanente</h3>
+        <p>Unidades estándar de 20 y 40 pies disponibles de inmediato en condición nueva y usada en nuestros depósitos de San Antonio, Valparaíso y Coronel.</p>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-icon">🛡️</div>
+        <h3>Acero Corten Blindado</h3>
+        <p>Estructuras navales selladas y herméticas al agua y viento. Máxima durabilidad contra corrosión marina, intemperie severa e intentos de robo.</p>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-icon">📋</div>
+        <h3>Garantía y Facturación</h3>
+        <p>Precios transparentes con IVA incluido, facturación inmediata y sistema de seguimiento de garantías postventa 100% en línea.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: SOLUCIONES DISPONIBLES -->
+<section class="section-solutions">
+  <div class="container-site">
+    <div class="section-header">
+      <div>
+        <span class="badge">Nuestras Líneas</span>
+        <h2>Encuentra el contenedor a la medida de tu proyecto</h2>
+      </div>
+      <a class="btn" href="{% url 'catalogo' %}">Explorar catálogo completo →</a>
+    </div>
+
+    <div class="solutions-grid">
+      <a class="sol-card" href="{% url 'catalogo' %}?tipo=20DC">
+        <div class="sol-img-wrap">
+          <img src="{% static 'img/contenedores/contenedor_20dc_nuevo.jpg' %}" alt="Contenedores 20' Dry" loading="lazy">
+          <span class="sol-badge">20 Pies Dry</span>
+        </div>
+        <div class="sol-info">
+          <h3>Bodegas 20' Estándar</h3>
+          <p>La opción más versátil y demandada. 14 m² de superficie de resguardo compacto y seguro.</p>
+          <span class="sol-link">Ver modelos 20' →</span>
+        </div>
+      </a>
+
+      <a class="sol-card" href="{% url 'catalogo' %}?tipo=40HC">
+        <div class="sol-img-wrap">
+          <img src="{% static 'img/contenedores/contenedor_40hc_nuevo.jpg' %}" alt="Contenedores 40' High Cube" loading="lazy">
+          <span class="sol-badge">40 Pies High Cube</span>
+        </div>
+        <div class="sol-info">
+          <h3>Gran Capacidad 40' HC</h3>
+          <p>Mayor altura (2.9 metros) y 76 m³ de volumen para maquinarias voluminosas o habilitaciones.</p>
+          <span class="sol-link">Ver modelos 40' →</span>
+        </div>
+      </a>
+
+      <a class="sol-card" href="{% url 'catalogo' %}?tipo=40RF">
+        <div class="sol-img-wrap">
+          <img src="{% static 'img/contenedores/contenedor_40rf_usado.jpg' %}" alt="Contenedores Refrigerados Reefer" loading="lazy">
+          <span class="sol-badge">40 Pies Refrigerado</span>
+        </div>
+        <div class="sol-info">
+          <h3>Reefer Control de Frío</h3>
+          <p>Aislación térmica con maquinaria Carrier/Thermo King para alimentos y productos perecibles (-25°C a +25°C).</p>
+          <span class="sol-link">Ver modelos Reefer →</span>
+        </div>
+      </a>
+
+      <a class="sol-card" href="{% url 'catalogo' %}?tipo=20OF">
+        <div class="sol-img-wrap">
+          <img src="{% static 'img/contenedores/contenedor_20of_oficina.jpg' %}" alt="Oficinas Modulares" loading="lazy">
+          <span class="sol-badge">Oficinas y Faena</span>
+        </div>
+        <div class="sol-info">
+          <h3>Oficinas Modulares</h3>
+          <p>Espacios listos para habitar con aislamiento termoacústico, ventanas de aluminio y red eléctrica.</p>
+          <span class="sol-link">Ver oficinas →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: PRODUCTOS DESTACADOS -->
+{% if destacados %}
+<section class="section-featured">
+  <div class="container-site">
+    <div class="section-header">
+      <div>
+        <span class="badge ok">Stock Disponible</span>
+        <h2>Unidades destacadas para entrega inmediata</h2>
+      </div>
+      <p class="muted">Precios de venta referenciales. Todos los contenedores cuentan con inspección técnica vigente.</p>
+    </div>
+
+    <div class="cat-grid">
+      {% for c in destacados %}
+      <article class="prod">
+        <a class="prod-img tipo-{{ c.tipo }}" href="{{ c.get_absolute_url }}" aria-label="Ver {{ c.nombre }}">
+          {% if c.foto_url %}<img src="{{ c.foto_url }}" alt="{{ c.nombre }}" loading="lazy">{% else %}<span>{{ c.get_tipo_display }}</span>{% endif %}
+        </a>
+        <div class="prod-body">
+          <div class="prod-meta">
+            <span class="badge info">{{ c.get_tipo_display }}</span>
+            <span class="badge">{{ c.get_condicion_display }}</span>
+            {% if c.stock %}<span class="badge ok">{{ c.stock }} en stock</span>{% endif %}
+          </div>
+          <h3><a href="{{ c.get_absolute_url }}">{{ c.nombre }}</a></h3>
+          {% if c.descripcion %}<p class="prod-desc">{{ c.descripcion }}</p>{% endif %}
+          <div class="prod-price">${{ c.precio|floatformat:"0g" }} <small>por unidad</small></div>
+          <div class="prod-foot">
+            <a class="btn btn-primary" href="{{ c.get_absolute_url }}">Ver detalles</a>
+            <a class="btn btn-sm" href="{% url 'tienda:solicitar_cotizacion' %}?contenedor={{ c.pk }}">{% icon "file-text" %} Cotizar</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- BANNER LLAMADO A LA ACCIÓN FINAL -->
+<section class="section-cta">
+  <div class="container-site">
+    <div class="cta-box">
+      <div class="cta-content">
+        <h2>¿Necesitas asesoría o una cotización a medida?</h2>
+        <p>Cuéntanos el destino, tipo de carga o proyecto modular y te enviamos la mejor propuesta técnico-económica en minutos.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-hero-primary" href="{% url 'tienda:solicitar_cotizacion' %}">
+          {% icon "file-text" %} Solicitar cotización formal
+        </a>
+        <a class="btn btn-hero-whatsapp" href="https://wa.me/56987654321?text=Hola%20SpaceWise,%20quisiera%20asesoria%20para%20un%20proyecto" target="_blank" rel="noopener">
+          Contactar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

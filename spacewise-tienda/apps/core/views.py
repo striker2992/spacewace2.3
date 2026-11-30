@@ -35,10 +35,20 @@ def health_check(request):
 
 
 def inicio(request):
-    """Página de entrada: el equipo interno va directo a su panel; clientes y visitas ven el catálogo."""
+    """Página de presentación y bienvenida de SpaceWise. El equipo interno va directo a su panel."""
     if es_personal(request.user):
         return redirect("dashboard")
-    return CatalogoView.as_view()(request)
+    from apps.contenedores.models import Contenedor
+    destacados = Contenedor.objects.filter(activo=True).order_by("-stock", "precio")[:6]
+    total_contenedores = Contenedor.objects.filter(activo=True).count()
+    return render(
+        request,
+        "core/inicio.html",
+        {
+            "destacados": destacados,
+            "total_contenedores": total_contenedores,
+        },
+    )
 
 
 @personal_requerido

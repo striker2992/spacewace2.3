@@ -14,7 +14,7 @@
 <body>
 {% with ns=request.resolver_match.namespace url=request.resolver_match.url_name %}
 
-<!-- BARRA SUPERIOR SOCIAL Y CONTACTO (Inspirada en co-ol.cl) -->
+<!-- BARRA SUPERIOR SOCIAL Y CONTACTO -->
 <div class="top-announcement-bar">
   <div class="top-announcement-content">
     <div class="top-socials">
@@ -138,14 +138,6 @@
     <p>© 2026 SpaceWise SpA. Todos los derechos reservados. Precios referenciales con IVA incluido.</p>
   </div>
 </footer>
-
-<!-- BOTÓN FLOTANTE DE WHATSAPP -->
-<a class="whatsapp-float" href="https://wa.me/56987654321?text=Hola%20SpaceWise,%20quisiera%20consultar%20por%20la%20venta%20y%20arriendo%20de%20contenedores." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-  <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
-    <path d="M16 2.5C8.544 2.5 2.5 8.544 2.5 16c0 2.664.774 5.15 2.115 7.245L2.5 29.5l6.47-2.07A13.435 13.435 0 0 0 16 29.5c7.456 0 13.5-6.044 13.5-13.5S23.456 2.5 16 2.5zm0 24.625c-2.316 0-4.48-.686-6.3-1.87l-.45-.294-4.225 1.35 1.358-4.116-.317-.464A11.056 11.056 0 0 1 4.875 16C4.875 9.866 9.866 4.875 16 4.875S27.125 9.866 27.125 16 22.134 27.125 16 27.125zm6.547-8.156c-.36-.18-2.13-1.05-2.46-1.17-.33-.12-.57-.18-.81.18-.24.36-.93 1.17-1.14 1.41-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.96-1.8-2.14-2.01-2.5-.21-.36-.02-.55.16-.73.16-.16.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.95-1.11-2.67-.3-.7-.59-.61-.81-.62h-.69c-.24 0-.63.09-.96.45-.33.36-1.26 1.23-1.26 3 0 1.77 1.29 3.48 1.47 3.72.18.24 2.54 3.88 6.16 5.44.86.37 1.54.59 2.06.76.87.28 1.66.24 2.28.15.7-.1 2.13-.87 2.43-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/>
-  </svg>
-  <span class="whatsapp-tooltip">¿Dudas? Chatea con un asesor</span>
-</a>
 
 {% endwith %}
 <script src="{% static 'js/validacion.js' %}"></script>

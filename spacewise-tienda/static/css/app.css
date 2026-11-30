@@ -490,24 +490,6 @@ tr.row-sel td { background: #eaf1ff; }
   border-color: #ffffff;
   text-decoration: none;
 }
-.btn-hero-whatsapp {
-  background: #25D366;
-  border: 1px solid #25D366;
-  color: #ffffff !important;
-  font-weight: 700;
-  font-size: 15px;
-  padding: 12px 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-  transition: all .2s ease;
-}
-.btn-hero-whatsapp:hover {
-  background: #1eb956;
-  border-color: #1eb956;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
-  text-decoration: none;
-}
 
 /* SECCIÓN VENTAJAS CLAVE */
 .section-advantages {
@@ -776,49 +758,6 @@ tr.row-sel td { background: #eaf1ff; }
   color: #64748b;
 }
 
-/* BOTÓN FLOTANTE WHATSAPP */
-.whatsapp-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 999;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background-color: #25D366;
-  color: #ffffff !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
-  transition: transform .25s ease, box-shadow .25s ease;
-  text-decoration: none !important;
-}
-.whatsapp-float:hover {
-  transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.6);
-}
-.whatsapp-tooltip {
-  position: absolute;
-  right: 70px;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(8px);
-  transition: opacity .2s ease, transform .2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-.whatsapp-float:hover .whatsapp-tooltip {
-  opacity: 1;
-  transform: translateX(0);
-}
-
 /* RESPONSIVE */
 @media (max-width: 960px) {
   .advantages-grid, .solutions-grid {
@@ -854,7 +793,7 @@ tr.row-sel td { background: #eaf1ff; }
     flex-direction: column;
     align-items: stretch;
   }
-  .btn-hero-primary, .btn-hero-secondary, .btn-hero-whatsapp {
+  .btn-hero-primary, .btn-hero-secondary {
     text-align: center;
     justify-content: center;
   }

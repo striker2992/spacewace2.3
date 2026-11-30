@@ -61,6 +61,36 @@ class Contenedor(models.Model):
         return {"disponible": "ok", "arrendado": "info", "mantenimiento": "warn"}.get(self.estado, "")
 
     @property
+    def foto_url(self):
+        """URL de la foto: devuelve la subida en media, o la predeterminada de static según tipo/condición."""
+        if self.imagen:
+            try:
+                return self.imagen.url
+            except Exception:
+                pass
+        mapa = {
+            ("20DC", "nuevo"): "img/contenedores/contenedor_20dc_nuevo.jpg",
+            ("20DC", "usado"): "img/contenedores/contenedor_20dc_usado.jpg",
+            ("40DC", "nuevo"): "img/contenedores/contenedor_40dc_nuevo.jpg",
+            ("40DC", "usado"): "img/contenedores/contenedor_40dc_nuevo.jpg",
+            ("40HC", "nuevo"): "img/contenedores/contenedor_40hc_nuevo.jpg",
+            ("40HC", "usado"): "img/contenedores/contenedor_40hc_nuevo.jpg",
+            ("40RF", "nuevo"): "img/contenedores/contenedor_40rf_usado.jpg",
+            ("40RF", "usado"): "img/contenedores/contenedor_40rf_usado.jpg",
+            ("20OT", "nuevo"): "img/contenedores/contenedor_20ot_nuevo.jpg",
+            ("20OT", "usado"): "img/contenedores/contenedor_20ot_nuevo.jpg",
+            ("20OF", "nuevo"): "img/contenedores/contenedor_20of_oficina.jpg",
+            ("20OF", "usado"): "img/contenedores/contenedor_20of_oficina.jpg",
+            ("40OF", "nuevo"): "img/contenedores/contenedor_20of_oficina.jpg",
+            ("40OF", "usado"): "img/contenedores/contenedor_20of_oficina.jpg",
+        }
+        relativa = mapa.get((self.tipo, self.condicion)) or mapa.get((self.tipo, "nuevo"))
+        if relativa:
+            from django.templatetags.static import static
+            return static(relativa)
+        return ""
+
+    @property
     def lista_especificaciones(self):
         return [linea.strip() for linea in self.especificaciones.splitlines() if linea.strip()]
 

@@ -33,7 +33,7 @@
       <tbody>
       {% for c in contenedores %}
         <tr>
-          <td><span class="thumb tipo-{{ c.tipo }}">{% if c.imagen %}<img src="{{ c.imagen.url }}" alt="">{% endif %}</span></td>
+          <td><span class="thumb tipo-{{ c.tipo }}">{% if c.foto_url %}<img src="{{ c.foto_url }}" alt="{{ c.nombre }}">{% endif %}</span></td>
           <td><b>{{ c.nombre }}</b><br><small class="muted">{{ c.get_tipo_display }}{% if c.ubicacion %} · {{ c.ubicacion }}{% endif %}</small></td>
           <td>{{ c.get_condicion_display }}</td>
           <td><span class="badge {{ c.badge_estado }}">{{ c.get_estado_display }}</span></td>

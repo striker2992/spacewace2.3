@@ -18,7 +18,7 @@
           <tr>
             <td>
               <div class="cart-item">
-                <span class="cart-thumb">{% if i.contenedor.imagen %}<img src="{{ i.contenedor.imagen.url }}" alt="">{% endif %}</span>
+                <span class="cart-thumb">{% if i.contenedor.foto_url %}<img src="{{ i.contenedor.foto_url }}" alt="{{ i.contenedor.nombre }}">{% endif %}</span>
                 <div>
                   <a href="{{ i.contenedor.get_absolute_url }}"><b>{{ i.contenedor.nombre }}</b></a><br>
                   <small class="muted">{{ i.contenedor.get_tipo_display }} · {{ i.contenedor.get_condicion_display }}</small>

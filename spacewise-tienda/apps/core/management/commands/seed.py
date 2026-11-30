@@ -32,15 +32,15 @@ SERVICIOS = [
     ("Limpieza y sanitización", "Lavado interior y sanitización, recomendado para refrigerados.", 90000, "servicio"),
 ]
 
-# Contenedores de demostración: (nombre, tipo, condición, precio neto en CLP, stock, ubicación).
+# Contenedores de demostración: (nombre, tipo, condición, precio neto en CLP, stock, ubicación, imagen).
 CATALOGO = [
-    ("Contenedor 20' estándar", "20DC", "nuevo", 3900000, 15, "Coronel"),
-    ("Contenedor 20' estándar", "20DC", "usado", 2100000, 22, "San Antonio"),
-    ("Contenedor 40' estándar", "40DC", "nuevo", 5900000, 10, "Coronel"),
-    ("Contenedor 40' High Cube", "40HC", "nuevo", 6500000, 8, "Valparaíso"),
-    ("Contenedor 40' refrigerado", "40RF", "usado", 7500000, 3, "San Antonio"),
-    ("Contenedor 20' Open Top", "20OT", "nuevo", 5200000, 4, "Coronel"),
-    ("Contenedor oficina 20'", "20OF", "nuevo", 3300000, 2, "Coronel"),
+    ("Contenedor 20' estándar", "20DC", "nuevo", 3900000, 15, "Coronel", "contenedores/contenedor_20dc_nuevo.jpg"),
+    ("Contenedor 20' estándar", "20DC", "usado", 2100000, 22, "San Antonio", "contenedores/contenedor_20dc_usado.jpg"),
+    ("Contenedor 40' estándar", "40DC", "nuevo", 5900000, 10, "Coronel", "contenedores/contenedor_40dc_nuevo.jpg"),
+    ("Contenedor 40' High Cube", "40HC", "nuevo", 6500000, 8, "Valparaíso", "contenedores/contenedor_40hc_nuevo.jpg"),
+    ("Contenedor 40' refrigerado", "40RF", "usado", 7500000, 3, "San Antonio", "contenedores/contenedor_40rf_usado.jpg"),
+    ("Contenedor 20' Open Top", "20OT", "nuevo", 5200000, 4, "Coronel", "contenedores/contenedor_20ot_nuevo.jpg"),
+    ("Contenedor oficina 20'", "20OF", "nuevo", 3300000, 2, "Coronel", "contenedores/contenedor_20of_oficina.jpg"),
 ]
 
 
@@ -117,10 +117,18 @@ class Command(BaseCommand):
             n = sum(Servicio.objects.filter(nombre=nombre).update(precio=p) for nombre, _, p, _ in SERVICIOS)
             n += sum(
                 Contenedor.objects.filter(nombre=nombre, condicion=c).update(precio=p)
-                for nombre, _, c, p, _, _ in CATALOGO
+                for nombre, _, c, p, _, _, _ in CATALOGO
             )
             # Las cotizaciones y pedidos ya hechos conservan sus precios: son registros históricos.
             self.stdout.write(f"Precios de referencia actualizados en {n} contenedor(es) y servicio(s).")
+
+        # Asignar imágenes a los contenedores existentes que no tengan una asignada
+        n_img = sum(
+            Contenedor.objects.filter(nombre=nombre, condicion=c, imagen="").update(imagen=img)
+            for nombre, _, c, _, _, _, img in CATALOGO
+        )
+        if n_img:
+            self.stdout.write(f"Se asignaron imágenes a {n_img} contenedor(es) existente(s).")
 
         if Contenedor.objects.exists():
             self.stdout.write("Ya hay datos; no se cargó nada más.")
@@ -139,8 +147,9 @@ class Command(BaseCommand):
                 nombre=n, tipo=t, condicion=c, precio=p, stock=s, ubicacion=u,
                 descripcion=f"{n} en condición {c}, listo para entrega en {u}.",
                 especificaciones=medidas[t],
+                imagen=img,
             )
-            for n, t, c, p, s, u in CATALOGO
+            for n, t, c, p, s, u, img in CATALOGO
         ]
         # Algunos con otra disponibilidad, para ver los estados en el catálogo
         contenedores[2].estado = Contenedor.Estado.ARRENDADO

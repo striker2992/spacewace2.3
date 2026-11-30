@@ -49,6 +49,11 @@ class CatalogoTests(TestCase):
         self.assertContains(resp, "Contenedor refrigerado")
         self.assertNotContains(resp, "Contenedor veinte nuevo")
 
+    def test_foto_url_fallback(self):
+        self.assertIn("contenedor_20dc_nuevo.jpg", self.nuevo20.foto_url)
+        self.assertIn("contenedor_40dc_nuevo.jpg", self.usado40.foto_url)
+        self.assertIn("contenedor_40rf_usado.jpg", self.reefer.foto_url)
+
     def test_filtra_por_estado(self):
         resp = self.get(condicion="nuevo")
         self.assertContains(resp, "Contenedor veinte nuevo")

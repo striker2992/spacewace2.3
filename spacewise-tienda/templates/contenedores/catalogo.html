@@ -66,7 +66,7 @@
   {% for c in contenedores %}
   <article class="prod">
     <a class="prod-img tipo-{{ c.tipo }}" href="{{ c.get_absolute_url }}" aria-label="Ver {{ c.nombre }}">
-      {% if c.imagen %}<img src="{{ c.imagen.url }}" alt="{{ c.nombre }}" loading="lazy">{% else %}<span>{{ c.get_tipo_display }}</span>{% endif %}
+      {% if c.foto_url %}<img src="{{ c.foto_url }}" alt="{{ c.nombre }}" loading="lazy">{% else %}<span>{{ c.get_tipo_display }}</span>{% endif %}
     </a>
     <div class="prod-body">
       <div class="prod-meta">

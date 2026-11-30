@@ -155,6 +155,11 @@ python manage.py migrate --noinput
 echo "Recolectando archivos estáticos..."
 python manage.py collectstatic --noinput
 
+# Asegurar que las imágenes de contenedores existan en la carpeta de media
+echo "Sincronizando imágenes de contenedores en media..."
+mkdir -p /app/media/contenedores
+cp -n /app/static/img/contenedores/* /app/media/contenedores/ 2>/dev/null || true
+
 # Opcional: cargar datos iniciales si la variable SEED_DATABASE está en 1
 if [ "$SEED_DATABASE" = "1" ]; then
     echo "Ejecutando seed de datos iniciales..."
